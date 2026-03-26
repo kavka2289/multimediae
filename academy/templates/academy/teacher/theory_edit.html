@@ -1,0 +1,53 @@
+{% extends "academy/base.html" %}
+{% block title %}Редактирование теории{% endblock %}
+
+{% block content %}
+  <div class="p-4 bg-white rounded shadow-sm">
+    <h2 class="mb-3">Теория: редактирование</h2>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label">Заголовок</label>
+        {{ form.title }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Текст</label>
+        {{ form.text }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Рисунок (минимум 1)</label>
+        {{ form.picture }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Видео (1)</label>
+        {{ form.video }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Анимация (1) (например, GIF или MP4)</label>
+        {{ form.animation }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Звуковое сопровождение (1)</label>
+        {{ form.audio }}
+      </div>
+
+      <div class="form-check mb-3">
+        {{ form.is_hidden }}
+        <label class="form-check-label" for="{{ form.is_hidden.id_for_label }}">
+          Скрыть тему для студентов
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Сохранить</button>
+      <a href="{% url 'theory' %}" class="btn btn-secondary">Назад</a>
+    </form>
+  </div>
+{% endblock %}
+

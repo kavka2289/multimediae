@@ -1,0 +1,24 @@
+{% extends "academy/base.html" %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+  <div class="p-4 bg-white rounded shadow-sm">
+    <h2 class="mb-3">Привет, {{ user.first_name }} {{ user.last_name }}!</h2>
+    <p class="mb-2">Выберите модуль:</p>
+    <div class="d-grid gap-2 d-md-flex">
+      <a class="btn btn-primary" href="{% url 'theory' %}">Изучение теории</a>
+      {% if user.is_student %}
+        <a class="btn btn-success" href="{% url 'test' %}">Проверь себя</a>
+      {% endif %}
+    </div>
+
+    <hr class="my-4">
+    <div class="text-muted">
+      {% if user.is_student %}
+        Последнее тестирование: {{ user.last_tested_at|date:"d.m.Y H:i" |default:"—" }}<br>
+        Баллы: {{ user.points_total }}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+

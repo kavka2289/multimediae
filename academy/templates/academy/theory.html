@@ -1,0 +1,49 @@
+{% extends "academy/base.html" %}
+{% block title %}Теория{% endblock %}
+
+{% block content %}
+  <div class="p-4 bg-white rounded shadow-sm">
+    <h2 class="mb-3">{{ theory.title }}</h2>
+    <div class="mb-3">{{ theory.text|linebreaks }}</div>
+
+    {% if theory.picture %}
+      <div class="mb-3">
+        <h5>Рисунок</h5>
+        <img class="img-fluid rounded border" src="{{ theory.picture.url }}" alt="Рисунок">
+      </div>
+    {% endif %}
+
+    {% if theory.video %}
+      <div class="mb-3">
+        <h5>Видео</h5>
+        <video class="w-100 rounded border" controls>
+          <source src="{{ theory.video.url }}">
+          Ваш браузер не поддерживает видео.
+        </video>
+      </div>
+    {% endif %}
+
+    {% if theory.animation %}
+      <div class="mb-3">
+        <h5>Анимация</h5>
+        {% if ".mp4" in theory.animation.name or ".webm" in theory.animation.name %}
+          <video class="w-100 rounded border" controls>
+            <source src="{{ theory.animation.url }}">
+          </video>
+        {% else %}
+          <img class="img-fluid rounded border" src="{{ theory.animation.url }}" alt="Анимация">
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if theory.audio %}
+      <div class="mb-2">
+        <h5>Звук</h5>
+        <audio class="w-100" controls>
+          <source src="{{ theory.audio.url }}">
+        </audio>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
+

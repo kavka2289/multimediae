@@ -1,0 +1,67 @@
+{% extends "academy/base.html" %}
+{% block title %}Детали попытки{% endblock %}
+
+{% block content %}
+  <div class="p-4 bg-white rounded shadow-sm">
+    <h2 class="mb-2">Детали попытки #{{ attempt.id }}</h2>
+    <div class="text-muted mb-3">
+      Студент: {{ attempt.student.first_name }} {{ attempt.student.last_name }} ({{ attempt.student.username }})<br>
+      Баллы: <span class="fw-semibold">{{ attempt.score }}</span><br>
+      Начало: {{ attempt.started_at|date:"d.m.Y H:i" }} | Окончание: {{ attempt.finished_at|date:"d.m.Y H:i" }}
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Вопрос</th>
+            <th>Правильно?</th>
+            <th>Ответ студента</th>
+            <th>Правильный ответ</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in answers %}
+            <tr>
+              <td>{{ a.question.prompt|linebreaksbr }}</td>
+              <td>
+                {% if a.is_correct %}
+                  <span class="badge text-bg-success">Да</span>
+                {% else %}
+                  <span class="badge text-bg-danger">Нет</span>
+                {% endif %}
+              </td>
+              <td style="max-width: 360px;">{{ a.student_answer|linebreaksbr }}</td>
+              <td style="max-width: 520px;">
+                {% if a.question.question_type == "text" %}
+                  {{ a.question.correct_text }}
+                {% elif a.question.question_type == "choice" %}
+                  {% for c in a.question.choices.all %}
+                    {% if c.is_correct %}
+                      • {{ c.option_text }}<br>
+                    {% endif %}
+                  {% empty %}
+                    —
+                  {% endfor %}
+                {% elif a.question.question_type == "match" %}
+                  {% for p in a.question.pairs.all %}
+                    • {{ p.left_text }} -> {{ p.right_text }}<br>
+                  {% empty %}
+                    —
+                  {% endfor %}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="text-center text-muted">Нет ответов.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <a class="btn btn-secondary mt-3" href="{% url 'teacher_results_list' %}">Назад к результатам</a>
+  </div>
+{% endblock %}
+

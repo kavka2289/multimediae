@@ -1,0 +1,47 @@
+{% extends "academy/base.html" %}
+{% block title %}Результат{% endblock %}
+
+{% block content %}
+  <div class="p-4 bg-white rounded shadow-sm">
+    <h2 class="mb-3">Результат</h2>
+    <div class="mb-3 text-muted">
+      Баллы: <span class="fw-semibold">{{ attempt.score }}</span>
+      {% if attempt.finished_at %} | Дата: {{ attempt.finished_at|date:"d.m.Y H:i" }}{% endif %}
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Вопрос</th>
+            <th>Статус</th>
+            <th>Ваш ответ</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for q in questions %}
+            {% with a=answers.q.id %}
+              <tr>
+                <td>{{ forloop.counter }}. {{ q.prompt|truncatewords:12 }}</td>
+                <td>
+                  {% if a and a.is_correct %}
+                    <span class="badge text-bg-success">Верно</span>
+                  {% elif a %}
+                    <span class="badge text-bg-danger">Неверно</span>
+                  {% else %}
+                    <span class="badge text-bg-secondary">Без ответа</span>
+                  {% endif %}
+                </td>
+                <td style="max-width: 420px;">{{ a.student_answer|default:"—" }}</td>
+              </tr>
+            {% endwith %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <a class="btn btn-outline-primary mt-3" href="{% url 'test' %}">Пройти ещё раз</a>
+    <a class="btn btn-secondary mt-3" href="{% url 'home' %}">На главную</a>
+  </div>
+{% endblock %}
+

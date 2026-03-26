@@ -1,0 +1,58 @@
+{% extends "academy/base.html" %}
+{% block title %}Тест{% endblock %}
+
+{% block content %}
+  <div class="p-4 bg-white rounded shadow-sm">
+    <h2 class="mb-3">Проверь себя</h2>
+    <div class="text-muted mb-3">
+      Вопрос {{ question_index }} / {{ questions_total }}. Текущие баллы: {{ attempt.score }}
+    </div>
+
+    <h4 class="mb-3">{{ question.prompt|linebreaks }}</h4>
+
+    <form method="post" action="{% url 'test_answer' question.id %}">
+      {% csrf_token %}
+
+      {% if question.question_type == "text" %}
+        <div class="mb-3">
+          <label class="form-label">Ваш ответ</label>
+          <input class="form-control" type="text" name="answer" required>
+        </div>
+
+      {% elif question.question_type == "choice" %}
+        <div class="mb-3">
+          {% for c in question.choices.all %}
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="choice" id="choice_{{ c.id }}" value="{{ c.id }}" required>
+              <label class="form-check-label" for="choice_{{ c.id }}">{{ c.option_text }}</label>
+            </div>
+          {% empty %}
+            <div class="alert alert-warning">Нет вариантов ответа. Преподаватель должен заполнить вопросы.</div>
+          {% endfor %}
+        </div>
+
+      {% elif question.question_type == "match" %}
+        {% if right_choices %}
+          <div class="mb-3">
+            <div class="alert alert-info mb-3">Соответствие: для каждой позиции выберите правильный элемент справа.</div>
+            {% for p in question.pairs.all %}
+              <div class="mb-2">
+                <div class="fw-semibold mb-1">{{ p.left_text }}</div>
+                <select class="form-select" name="pair_{{ p.id }}" required>
+                  {% for r in right_choices %}
+                    <option value="{{ r }}">{{ r }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-warning">Нет данных для соответствия. Преподаватель должен заполнить пары.</div>
+        {% endif %}
+      {% endif %}
+
+      <button type="submit" class="btn btn-primary w-100">Ответить</button>
+    </form>
+  </div>
+{% endblock %}
+

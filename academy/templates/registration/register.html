@@ -1,0 +1,52 @@
+{% extends "academy/base.html" %}
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8">
+      <div class="p-4 bg-white rounded shadow-sm">
+        <h2 class="mb-3">Регистрация</h2>
+
+        <form method="post">
+          {% csrf_token %}
+
+          {{ form.non_field_errors }}
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Логин</label>
+              {{ form.username }}
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Имя</label>
+              {{ form.first_name }}
+            </div>
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Фамилия</label>
+              {{ form.last_name }}
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Роль</label>
+            {{ form.role }}
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Пароль</label>
+              {{ form.password1 }}
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Повтор пароля</label>
+              {{ form.password2 }}
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">Создать аккаунт</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

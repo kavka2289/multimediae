@@ -1,0 +1,113 @@
+{% extends "academy/base.html" %}
+{% block title %}Вопрос{% endblock %}
+
+{% block content %}
+  <div class="p-4 bg-white rounded shadow-sm">
+    <h2 class="mb-3">
+      {% if question %}Редактирование{% else %}Новый{% endif %} вопрос
+    </h2>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Тип вопроса</label>
+          {{ form.question_type }}
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Порядок</label>
+          {{ form.order }}
+        </div>
+        <div class="col-md-4 mb-3">
+          <label class="form-label">Баллы за вопрос</label>
+          {{ form.points }}
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Текст вопроса</label>
+        {{ form.prompt }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Корректный ответ (только для типа "Ввод ответа")</label>
+        {{ form.correct_text }}
+      </div>
+
+      {% if choice_formset %}
+        <hr class="my-4">
+        <h4 class="mb-3">Варианты ответа (выбор правильного)</h4>
+        {{ choice_formset.management_form }}
+        <div class="border rounded p-3">
+          {% for cf in choice_formset.forms %}
+            <div class="row g-2 align-items-center mb-2">
+              <div class="col-md-6">
+                {{ cf.option_text.label_tag }}
+                {{ cf.option_text }}
+              </div>
+              <div class="col-md-3">
+                {{ cf.order.label_tag }}
+                {{ cf.order }}
+              </div>
+              <div class="col-md-2">
+                <div class="form-check mt-4">
+                  {{ cf.is_correct }}
+                  <label class="form-check-label">{{ cf.is_correct.label }}</label>
+                </div>
+              </div>
+              <div class="col-md-1">
+                {% if cf.DELETE %}
+                  <div class="form-check mt-4">
+                    {{ cf.DELETE }} <label class="form-check-label">Удалить</label>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% empty %}
+            <div class="text-muted">Пока нет вариантов.</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if match_formset %}
+        <hr class="my-4">
+        <h4 class="mb-3">Соответствие (левый -> правый)</h4>
+        {{ match_formset.management_form }}
+        <div class="border rounded p-3">
+          {% for mf in match_formset.forms %}
+            <div class="row g-2 align-items-center mb-2">
+              <div class="col-md-5">
+                {{ mf.left_text.label_tag }}
+                {{ mf.left_text }}
+              </div>
+              <div class="col-md-5">
+                {{ mf.right_text.label_tag }}
+                {{ mf.right_text }}
+              </div>
+              <div class="col-md-2">
+                {{ mf.order.label_tag }}
+                {{ mf.order }}
+              </div>
+              <div class="col-md-1">
+                {% if mf.DELETE %}
+                  <div class="form-check mt-4">
+                    {{ mf.DELETE }} <label class="form-check-label">Удалить</label>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+          {% empty %}
+            <div class="text-muted">Пока нет пар.</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="d-flex gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a class="btn btn-secondary" href="{% url 'teacher_questions_list' %}">Назад</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}
+
